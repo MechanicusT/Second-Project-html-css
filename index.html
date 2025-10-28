@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="Calculator">
+        <input id="display" readonly maxlength="16">
+    </div>
+    <div>
+        <button onclick="append('+')" class="symb">&plus;</button>
+        <button onclick="append('-')" class="symb">&minus;</button>
+        <button onclick="append('*')" class="symb">&times;</button>
+        <button onclick="append('/')" class="symb">&divide;</button>
+    </div>
+    <div>
+        <button onclick="append('7')">7</button>
+        <button onclick="append('8')">8</button>
+        <button onclick="append('9')">9</button>
+    </div>
+    <div>
+        <button onclick="append('4')">4</button>
+        <button onclick="append('5')">5</button>
+        <button onclick="append('6')">6</button>
+    </div>
+    <div>
+        <button onclick="append('1')">1</button>
+        <button onclick="append('2')">2</button>
+        <button onclick="append('3')">3</button>
+    </div>
+    <div>
+        <button onclick="append('0')">0</button>
+        <button onclick="append('.')">.</button> 
+        <button onclick="calculate()" class="equals">=</button>
+            <button class="C" onclick="clearDisplay()" >C</button>
+
+    </div>
+
+    <script>
+        const display = 
+        document.getElementById('display');
+        function append(value){
+            display.value += value;
+        }
+        function append(value){
+            if(display.value.length < 16){
+                display.value += value;
+            }
+        }
+        function clearDisplay(){
+            display.value = '';
+        }
+        function calculate(){
+            try{
+                display.value = eval(display.value);
+            } catch {
+                display.value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>
